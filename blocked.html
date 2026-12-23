@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiger Mom said no</title>
+<style>
+  :root{--bg:#0f0f10;--ink:#f4f4f5;--mute:#a1a1aa;--red:#ff5a36;--card:#18181b}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,system-ui,sans-serif}
+  main{max-width:560px;padding:40px 28px}
+  .kicker{color:var(--red);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+  h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:10px 0 18px}
+  #line{font-size:20px;color:#e4e4e7;margin:0 0 28px}
+  .card{background:var(--card);border-radius:12px;padding:18px 20px;color:var(--mute);font-size:15px}
+  code{background:#27272a;color:var(--ink);padding:2px 7px;border-radius:6px;font-size:14px}
+  .go{display:inline-block;margin-top:24px;color:var(--bg);background:var(--ink);padding:11px 18px;border-radius:9px;text-decoration:none;font-weight:600}
+</style></head>
+<body><main>
+  <div class="kicker" id="kicker">Blocked</div>
+  <h1 id="title">No.</h1>
+  <p id="line"></p>
+  <div class="card" id="break"></div>
+  
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const site = q.get("site") || "that";
+  const n = parseInt(q.get("n") || "1", 10);
+  const left = parseInt(q.get("left") || "0", 10);
+  const fun = parseInt(q.get("fun") || "0", 10);
+  document.getElementById("title").textContent = site + "? No.";
+  document.getElementById("kicker").textContent = n > 1 ? `Attempt #${n} today` : "Blocked";
+  document.getElementById("line").textContent = q.get("line") || "Back to work.";
+  document.getElementById("break").innerHTML = left > 0
+    ? `Actually need a break? Click 🐯 in the menu bar, then Take a 10-minute break. You have ${left} break minutes left today, and I'm counting.`
+    : "You used all your break minutes today. There is no appeal.";
+  if (fun >= 5) document.getElementById("break").innerHTML +=
+    `<br><br>Or spend fun minutes you earned: you have <b style="color:#fbbf24">${fun}</b>. Click 🐯 in the menu bar → Spend 10 fun minutes.`;
+  else document.getElementById("break").innerHTML +=
+    "<br><br>Want fun time? Earn it: every 25 focused minutes pays 5 fun minutes.";
+</script>
+</body></html>

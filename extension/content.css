@@ -1,0 +1,6 @@
+/* Reels tab in the sidebar / bottom nav */
+a[href="/reels/"], a[href^="/reels/"], a[href*="/reels/"] { display: none !important; }
+/* Reels posted into the home feed */
+article:has(a[href*="/reel/"]) { display: none !important; }
+/* Reels tab on profiles */
+a[href$="/reels/"] { display: none !important; }

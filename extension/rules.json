@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": { "type": "redirect", "redirect": { "extensionPath": "/blocked.html" } },
+    "condition": { "regexFilter": "^https?://([a-z]+\\.)?instagram\\.com/reels?(/|$|\\?)", "resourceTypes": ["main_frame"] }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": { "type": "redirect", "redirect": { "extensionPath": "/blocked.html" } },
+    "condition": { "regexFilter": "^https?://([a-z]+\\.)?instagram\\.com/[^/]+/reels?(/|$|\\?)", "resourceTypes": ["main_frame"] }
+  }
+]

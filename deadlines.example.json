@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "name": "Thesis draft",
+      "due": "2027-05-01",
+      "every_day": true,
+      "step": "write 300 words",
+      "steps": [
+        {"date": "2027-02-15", "what": "outline to advisor"},
+        {"date": "2027-04-01", "what": "full first draft"}
+      ]
+    },
+    {
+      "name": "Conference talk",
+      "due": "2027-06-10",
+      "step": "one slide"
+    }
+  ]
+}

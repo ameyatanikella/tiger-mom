@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiger Mom settings</title>
+<style>
+:root{--ground:#0b0e0c;--panel:#121714;--raise:#171d19;--seam:#232a26;--edge:#4d5a53;--ink:#e4e9e5;--mute:#9aa59e;--jade:#5fd38d;--amber:#e3b55f;--coral:#ee7d74;
+--sans:-apple-system,"SF Pro Text",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--ground);color-scheme:dark;scrollbar-color:var(--seam) var(--ground)}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;caret-color:var(--jade)}
+::selection{background:rgba(95,211,141,.32);color:#fff}
+:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+a{color:var(--ink);text-decoration-color:var(--edge);text-underline-offset:3px}a:hover{text-decoration-color:var(--jade)}
+main{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:320px minmax(0,1fr);gap:0 64px;padding:0 32px}
+.mom{position:sticky;top:0;align-self:start;padding:56px 0 32px}
+.mom h1{margin:0 0 28px;font-size:18px;font-weight:600}
+.mom blockquote{margin:0;font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance;min-height:3.7em}
+.mom p{margin:28px 0 0;color:var(--mute);font-size:14px;max-width:34ch}
+form{padding:24px 0 0;min-width:0}
+fieldset{border:0;margin:0;padding:32px 0 36px;border-bottom:1px solid var(--seam);min-width:0}
+legend{float:left;width:100%;padding:0;margin:0 0 6px;font-size:20px;font-weight:600;letter-spacing:-.01em}
+legend+*{clear:both}
+.why{margin:0 0 20px;color:var(--mute);font-size:15px;max-width:62ch}
+.field{display:block;margin:0 0 18px}.field:last-child{margin-bottom:0}
+.field>span{display:block;margin-bottom:6px;font-size:15px}
+.field small{margin-top:6px}.field small,.opt small{display:block;color:var(--mute);font-size:14px;line-height:1.45}
+input[type=text],input[type=url],textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:3px;padding:10px 12px}
+textarea{resize:vertical;min-height:76px}
+input::placeholder,textarea::placeholder{color:#8a958e}
+input:hover,textarea:hover,select:hover{border-color:var(--mute)}
+select{width:auto;min-width:220px}
+.ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 16px;margin:0 0 20px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.opt input{appearance:none;flex:none;width:18px;height:18px;margin:3px 0 0;border:1px solid var(--mute);border-radius:3px;background:transparent;cursor:pointer}
+.opt input[type=radio]{border-radius:50%}
+.opt input:checked{background:var(--jade);border-color:var(--jade);box-shadow:inset 0 0 0 3px var(--ground)}
+.opt:hover input:not(:checked){border-color:var(--ink)}
+.under{margin:8px 0 12px 30px}
+button{font:inherit;font-weight:600;border-radius:3px;padding:10px 16px;cursor:pointer;border:1px solid var(--edge);background:transparent;color:var(--ink)}
+button:hover{border-color:var(--jade)}button:active{transform:translateY(1px)}
+button[disabled]{opacity:.55;cursor:default;transform:none}
+button.go{background:var(--jade);border-color:var(--jade);color:#08130c;padding:14px 26px;font-size:17px}button.go:hover{background:#7be0a3}
+.state{margin:10px 0 0;font-size:14px;color:var(--mute)}.state.ok{color:var(--jade)}.state.bad{color:var(--coral)}.state.warn{color:var(--amber)}
+progress{appearance:none;display:block;width:100%;max-width:420px;height:8px;margin-top:12px;border:0;background:var(--seam)}
+progress::-webkit-progress-bar{background:var(--seam)}progress::-webkit-progress-value{background:var(--jade);transition:width .4s cubic-bezier(.16,1,.3,1)}progress::-moz-progress-bar{background:var(--jade)}
+.end{padding:32px 0 80px}
+input[type=file]{font:inherit;font-size:14px;color:var(--mute);max-width:100%}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--edge);border-radius:3px;padding:8px 14px;margin-right:12px;cursor:pointer}
+code{font:.92em var(--mono)}
+@media (max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:0 20px}.mom{position:static;padding:32px 0 0}.mom blockquote{font-size:25px;min-height:3.7em}.mom p{max-width:none;margin-top:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="mom">
+  <h1>Tiger Mom</h1>
+  <blockquote id="line" aria-live="polite">Sit down. We're making a plan.</blockquote>
+  <p>Everything here stays on this Mac. She looks at which app is in front and your browser tab's address and title, never your screen, files or messages.</p>
+</header>
+<form id="f" autocomplete="off">
+  <fieldset>
+    <legend>You</legend>
+    <label class="field"><span>What should she call you?</span><input type="text" id="name" maxlength="40"></label>
+    <label class="field"><span>What are you working toward?</span><textarea id="goals" maxlength="400" placeholder="Finish my thesis draft by May and get back to running."></textarea><small>She uses this to decide what counts as work and what to put on your list.</small></label>
+    <label class="field"><span>Focused time a day</span><select id="goal"><option value="60">1 hour</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option><option value="360">6 hours</option></select></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>What eats your time</legend>
+    <p class="why">Tick what you want kept away from you.</p>
+    <div class="ticks" id="sites"></div>
+    <label class="field"><span>Other sites</span><input type="text" id="moresites" placeholder="espn.com, pinterest.com"></label>
+    <label class="field"><span>Apps</span><input type="text" id="apps" placeholder="Steam, Minecraft"><small>Spelled the way they appear in the menu bar.</small></label>
+  </fieldset>
+
+  <fieldset id="modes">
+    <legend>How strict</legend>
+    <label class="opt"><input type="radio" name="mode" value="nag"><span>Warn me<small>You get two minutes, then she starts talking. Nothing gets closed.</small></span></label>
+    <label class="opt"><input type="radio" name="mode" value="block"><span>Block me<small>The tab turns into a “No.” page and the app quits. You still get breaks.</small></span></label>
+  </fieldset>
+
+  <fieldset id="ai">
+    <legend>Her brain</legend>
+    <p class="why">A small AI model on your Mac writes her lines and decides whether pages you didn't list are a waste of time. It's free and works offline.</p>
+    <label class="opt"><input type="radio" name="ai" value="small"><span>Small model<small id="smallnote">A 3.3 GB download. Fine on a Mac with 16 GB of memory.</small></span></label>
+    <label class="opt" id="ownopt" hidden><input type="radio" name="ai" value="own"><span>A model I already have<small>Bigger ones are funnier and need more memory.</small></span></label>
+    <div class="under" id="ownpick" hidden><select id="own" aria-label="Model"></select></div>
+    <label class="opt"><input type="radio" name="ai" value="off"><span>No AI<small>She uses built-in lines and only acts on the sites and apps you listed.</small></span></label>
+    <div id="aibox"><p class="state" id="aistate" role="status"></p><progress id="bar" max="100" value="0" hidden aria-label="Download progress"></progress><p><button type="button" id="aibtn" hidden></button></p></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Morning briefing</legend>
+    <label class="opt"><input type="checkbox" id="brief"><span>Start my day with a briefing<small>How yesterday went and three things to do, the first time you use your Mac each morning.<span id="firstone"> The first one is tomorrow.</span></small></span></label>
+    <div id="briefmore">
+      <label class="opt"><input type="checkbox" id="full"><span>Fill the screen with it<small>One click or Esc closes it. Otherwise it opens as a browser tab.</small></span></label>
+      <label class="field" style="margin-top:14px"><span>Resume, if you want it criticised</span><input type="file" id="resume" accept=".pdf,.txt,.md"><small id="hasresume"></small></label>
+      <label class="opt" id="rmopt" hidden><input type="checkbox" id="rm"><span>Forget the resume I gave you</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Calendar</legend>
+    <label class="field"><span>Private calendar link, optional</span><input type="url" id="cal" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics" spellcheck="false"><small>Google Calendar on the web: Settings, your calendar's name, then “Secret address in iCal format”. Your events become tasks she checks. Treat the link like a password.</small></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Let her see your browser</legend>
+    <p class="why">macOS asks before one app can look at another. Open your browser, press the button, then choose Allow. The request may say it comes from “Python”; that's her.</p>
+    <button type="button" id="perm">Ask macOS for access</button>
+    <p class="state" id="permstate" role="status"></p>
+  </fieldset>
+
+  <div class="end"><button class="go" id="save">Start watching me</button><p class="state" id="saved" role="status"></p></div>
+</form>
+</main>
+<script>
+const $ = id => document.getElementById(id), token = new URLSearchParams(location.search).get("k") || "";
+const COMMON = [["youtube.com","YouTube"],["tiktok.com","TikTok"],["reddit.com","Reddit"],["x.com","X"],["instagram.com","Instagram"],["facebook.com","Facebook"],["netflix.com","Netflix"],["twitch.tv","Twitch"],["discord.com","Discord"]];
+let st = null, timer = null;
+
+async function call(path, body) {
+  const r = await fetch(path, { method: body ? "POST" : "GET", headers: { "X-Setup-Token": token, ...(body && { "Content-Type": "application/json" }) }, body: body && JSON.stringify(body) });
+  const j = await r.json().catch(() => ({ error: "This page is old. Open the settings again from the menu bar." }));
+  if (!r.ok) throw new Error(j.error || "That didn't work. Try again.");
+  return j;
+}
+const say = t => { $("line").textContent = t; };
+const radio = n => document.querySelector(`input[name=${n}]:checked`)?.value;
+const pick = (n, v) => { document.querySelector(`input[name=${n}][value=${v}]`).checked = true; };
+const state = (id, text, cls = "") => { $(id).textContent = text; $(id).className = "state " + cls; };
+const list = v => v.split(",").map(x => x.trim()).filter(Boolean);
+
+function tick(id, text, on) {
+  const l = document.createElement("label"), i = document.createElement("input"), s = document.createElement("span");
+  l.className = "opt"; i.type = "checkbox"; i.value = id; i.checked = on; s.textContent = text; l.append(i, s); $("sites").append(l);
+}
+
+function fill() {
+  const c = st.cfg;
+  $("name").value = c.name; $("goals").value = c.goals; $("cal").value = c.calendar_ics_url;
+  if (![...$("goal").options].some(o => +o.value === c.daily_focus_goal_minutes)) $("goal").add(new Option(c.daily_focus_goal_minutes + " minutes", c.daily_focus_goal_minutes));
+  $("goal").value = c.daily_focus_goal_minutes;
+  $("sites").replaceChildren();
+  const x = c.blocked_sites.includes("twitter.com");
+  for (const [id, name] of COMMON) tick(id, name, c.blocked_sites.includes(id) || (id === "x.com" && x));
+  tick("reels", "Instagram Reels only", c.block_reels);
+  $("moresites").value = c.blocked_sites.filter(s => s !== "twitter.com" && !COMMON.some(k => k[0] === s)).join(", ");
+  $("apps").value = c.blocked_apps.join(", ");
+  pick("mode", c.mode);
+  $("brief").checked = c.morning_briefing; $("full").checked = c.morning_takeover;
+  $("hasresume").textContent = st.resume ? "She has one. Choose a file to replace it." : "PDF or text. It stays in her folder on this Mac.";
+  $("rmopt").hidden = !st.resume;
+  pick("ai", !c.ai || (!st.setup_done && st.ram && st.ram < 8) ? "off" : c.model === st.ai.default ? "small" : "own");
+  if (st.ram && st.ram < 16) $("smallnote").textContent = `A 3.3 GB download. This Mac has ${st.ram} GB of memory, so close heavy apps or pick No AI if it feels slow.`;
+  $("firstone").hidden = st.setup_done;
+  if (st.setup_done) { $("save").textContent = "Save changes"; say(c.name ? `Back again, ${c.name}? Changing the rules, or just looking?` : "Changing the rules, or just looking?"); }
+  models(); sync();
+}
+
+function models() {
+  const others = st.ai.models.filter(m => m !== st.ai.default), cur = $("own").value || st.cfg.model;
+  if (st.cfg.model !== st.ai.default && !others.includes(st.cfg.model)) others.push(st.cfg.model);
+  $("own").replaceChildren(...others.map(m => new Option(m, m)));
+  if (others.includes(cur)) $("own").value = cur;
+  $("ownopt").hidden = !others.length;
+}
+
+function sync() {
+  const ai = radio("ai"), a = st.ai, btn = $("aibtn"), p = a.pull;
+  $("ownpick").hidden = ai !== "own"; $("briefmore").hidden = !$("brief").checked;
+  btn.hidden = true; $("bar").hidden = true; btn.disabled = false;
+  clearTimeout(timer);
+  if (ai === "off") return state("aistate", "");
+  const want = ai === "own" ? $("own").value : a.default;
+  if (!a.running) {
+    state("aistate", a.installed ? "Ollama, the free app that runs the model, isn't open. Open it, then check again." : "This needs Ollama, a free app that runs the model. Install it, open it once, then come back here.", "warn");
+    btn.hidden = false; btn.textContent = a.installed ? "Check again" : "Get Ollama";
+    btn.onclick = () => { if (!a.installed) window.open("https://ollama.com/download", "_blank", "noopener"); refresh(); };
+    timer = setTimeout(refresh, 4000);
+  } else if (a.models.includes(want)) {
+    state("aistate", "Ready.", "ok");
+  } else if (p.state === "downloading") {
+    state("aistate", `Downloading, ${p.pct}%. You can save now; she'll use it when it's done.`);
+    $("bar").hidden = false; $("bar").value = p.pct; timer = setTimeout(refresh, 1000);
+  } else {
+    state("aistate", p.state === "error" ? `The download stopped: ${p.error}` : "Not downloaded yet.", p.state === "error" ? "bad" : "");
+    btn.hidden = false; btn.textContent = p.state === "error" ? "Try again" : "Download it (3.3 GB)";
+    btn.onclick = async () => { btn.disabled = true; try { await call("/setup/pull", { model: want }); refresh(); } catch (e) { state("aistate", e.message, "bad"); btn.disabled = false; } };
+  }
+}
+async function refresh() { try { st.ai = (await call("/setup/state")).ai; models(); sync(); } catch (e) { state("aistate", e.message, "bad"); } }
+
+$("f").addEventListener("change", e => {
+  if (e.target.name === "mode") say(e.target.value === "block" ? "Good. No negotiating. I like you already." : "A warning first. Fine. I'll be reasonable. Once.");
+  else if (e.target.name === "ai") say(e.target.value === "off" ? "No AI? I was doing this before computers." : "A small brain. It's enough. Yours was too, once.");
+  else if (e.target.id === "goal") say(+e.target.value >= 240 ? "Ambitious. I'm writing that down." : "We'll start there. We won't stay there.");
+  else if (e.target.id === "name" && e.target.value.trim()) say(`${e.target.value.trim()}. I had a feeling.`);
+  else if (e.target.id === "resume" && e.target.files[0]) say("I'll read it tonight. Sleep while you can.");
+  else if (e.target.closest("#sites") && e.target.checked) say("I knew it was that one.");
+  if (st) sync();
+});
+
+$("perm").onclick = async () => {
+  $("perm").disabled = true; state("permstate", "Asking…");
+  try {
+    const r = await call("/setup/browser", {});
+    if (r.ok.length) state("permstate", `She can see ${r.ok.join(" and ")}.`, "ok");
+    else if (!r.running.length) state("permstate", "No supported browser is open. She works with Chrome, Safari, Arc, Brave and Edge.", "warn");
+    else state("permstate", `Not yet for ${r.running.join(" and ")}. If macOS asked, choose Allow and press the button again. If it didn't, turn her on in System Settings, Privacy & Security, Automation.`, "warn");
+  } catch (e) { state("permstate", e.message, "bad"); }
+  $("perm").disabled = false;
+};
+
+const readFile = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok({ name: f.name, data: r.result.split(",")[1] || "" }); r.onerror = () => no(new Error("That file couldn't be read.")); r.readAsDataURL(f); });
+
+$("f").onsubmit = async e => {
+  e.preventDefault();
+  if (!st) return;
+  const ticks = [...document.querySelectorAll("#sites input:checked")].map(i => i.value);
+  const sites = ticks.filter(x => x !== "reels").concat(list($("moresites").value));
+  if (sites.includes("x.com")) sites.push("twitter.com");
+  const ai = radio("ai"), file = $("resume").files[0];
+  $("save").disabled = true; state("saved", "Saving…");
+  try {
+    if (file && file.size > 8e6) throw new Error("That resume is too big (8 MB at most).");
+    await call("/setup/save", {
+      name: $("name").value, goals: $("goals").value, daily_focus_goal_minutes: +$("goal").value, mode: radio("mode"),
+      blocked_sites: sites, blocked_apps: list($("apps").value), block_reels: ticks.includes("reels"),
+      ai: ai !== "off", ...(ai !== "off" && { model: ai === "own" ? $("own").value : st.ai.default }),
+      morning_briefing: $("brief").checked, morning_takeover: $("full").checked, calendar_ics_url: $("cal").value.trim(),
+      ...(file ? { resume: await readFile(file) } : $("rm").checked && { resume_remove: true }),
+    });
+    const first = !st.setup_done;
+    st = await call("/setup/state"); $("resume").value = ""; $("rm").checked = false; fill();
+    say(first ? "I'm watching now. Close this tab and do something." : "Noted. Back to work.");
+    state("saved", first ? "She's in your menu bar and on the right edge of your screen. You can close this page." : "Saved.", "ok");
+  } catch (err) { state("saved", err.message, "bad"); }
+  $("save").disabled = false;
+};
+
+call("/setup/state").then(s => { st = s; fill(); }).catch(e => { say("I can't find your settings."); state("saved", e.message, "bad"); $("save").disabled = true; });
+</script>
+</body>
+</html>
